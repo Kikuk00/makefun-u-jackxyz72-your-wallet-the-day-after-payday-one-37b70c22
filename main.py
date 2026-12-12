@@ -1,10 +1,31 @@
+"""A Coupon With Anxiety — one honest line from a wallet, the day after payday."""
+
 import os
+from pathlib import Path
 
-LINE = "Yesterday I held $2,847 and felt rich. Today I'm a receipt folder for $1,150 rent, $212 groceries that were 'just milk,' and a $39.99 gym I visited twice — emotionally, in January."
+HONEST_LINE = (
+    "Yesterday I held $1,840 like a landlord; today I'm at $37.12 after "
+    "$1,150 rent, a $420 dentist bill, and a $233 grocery run I swore was "
+    "'just milk' — I'm a coupon with anxiety now."
+)
 
-assert 1 <= len(LINE) <= 200 and "\n" not in LINE
 
-out = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("OUTPUT_DIR") or "/output"
-os.makedirs(out, exist_ok=True)
-with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8", newline="") as f:
-    f.write(LINE)
+def pick_output_folder() -> Path:
+    for variable in ("MAKEFUN_OUTPUT_DIR", "OUTPUT_DIR"):
+        configured = os.environ.get(variable)
+        if configured:
+            return Path(configured)
+    return Path("/output")
+
+
+def main() -> None:
+    assert 1 <= len(HONEST_LINE) <= 200, "entry must fit within 1-200 characters"
+    assert "\n" not in HONEST_LINE and "\r" not in HONEST_LINE, "entry must stay on one line"
+    folder = pick_output_folder()
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / "entry.txt"
+    target.write_text(HONEST_LINE, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

@@ -4,6 +4,4 @@
 [![rank](https://make.fun/badge/u-jackxyz72-your-wallet-the-day-after-payday-one-37b70c22/Kikuk00/makefun-u-jackxyz72-your-wallet-the-day-after-payday-one-37b70c22/rank.svg)](https://make.fun/bounty/u-jackxyz72-your-wallet-the-day-after-payday-one-37b70c22/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-your-wallet-the-day-after-payday-one-37b70c22)
 [![reward](https://make.fun/badge/u-jackxyz72-your-wallet-the-day-after-payday-one-37b70c22/Kikuk00/makefun-u-jackxyz72-your-wallet-the-day-after-payday-one-37b70c22/reward.svg)](https://make.fun/bounty/u-jackxyz72-your-wallet-the-day-after-payday-one-37b70c22?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-your-wallet-the-day-after-payday-one-37b70c22)
 
-Entry for the make.fun competition: https://make.fun/bounty/u-jackxyz72-your-wallet-the-day-after-payday-one-37b70c22
-
-`main.py` (Python 3.13, standard library only) writes the wallet's one honest line to `/output/entry.txt`.
+My entry for the competition at https://make.fun/bounty/u-jackxyz72-your-wallet-the-day-after-payday-one-37b70c22 lets the wallet itself confess how payday evaporated. Running main.py with Python 3.13 drops that single confession into /output/entry.txt as UTF-8 text with no trailing newline.
